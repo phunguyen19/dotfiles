@@ -20,9 +20,9 @@ return {
     },
 
     symbol_folding = {
-      -- Unfold entire symbol tree by default with false, otherwise enter a
-      -- number starting from 1
-      autofold_depth = false,
+      -- Collapse to level 1 (top-level symbols only) on open; false unfolds
+      -- the entire tree
+      autofold_depth = 1,
     },
 
     -- Default <C-j>/<C-k> shadow vim-tmux-navigator pane switching
