@@ -26,6 +26,7 @@ return {
 			-- list of servers for mason to install
 			ensure_installed = {
 				"biome",
+				"bashls",
 				"cssls",
 				"eslint",
 				"gopls",
@@ -46,6 +47,7 @@ return {
 		mason_tool_installer.setup({
 			ensure_installed = {
 				"prettier", -- prettier formatter
+				"shellcheck", -- bash linter (used by bashls)
 				"ruff", -- python linter + formatter
 				"js-debug-adapter", -- DAP adapter for node (pwa-node)
 			},
