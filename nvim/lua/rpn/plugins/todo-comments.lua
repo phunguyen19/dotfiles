@@ -16,6 +16,24 @@ return {
       todo_comments.jump_prev()
     end, { desc = "Previous todo comment" })
 
-    todo_comments.setup()
+    -- custom keywords are merged with the defaults (TODO, FIX, HACK, ...),
+    -- so :TodoTelescope / <leader>ft picks them up too
+    todo_comments.setup({
+      keywords = {
+        NEXT = { icon = "󰒭 ", color = "hint" },
+        DOING = { icon = "󰔟 ", color = "warning" },
+      },
+    })
+
+    -- markdown has no "comments", so treat every line as one there;
+    -- other filetypes still only highlight inside real comments
+    local hl = require("todo-comments.highlight")
+    local is_comment = hl.is_comment
+    hl.is_comment = function(buf, row, col)
+      if vim.bo[buf].filetype == "markdown" then
+        return true
+      end
+      return is_comment(buf, row, col)
+    end
   end,
 }
