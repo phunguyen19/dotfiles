@@ -9,77 +9,63 @@ for _, v in ipairs(vaults) do
 end
 
 return {
-	"epwalsh/obsidian.nvim",
+	"obsidian-nvim/obsidian.nvim",
 	version = "*",
 	enabled = #vaults > 0,
 	dependencies = {
-		"nvim-lua/plenary.nvim",
-		"hrsh7th/nvim-cmp",
 		"nvim-telescope/telescope.nvim",
 	},
 	event = {
 		"BufReadPre " .. table.concat(vault_patterns, ","),
 		"BufNewFile " .. table.concat(vault_patterns, ","),
 	},
-	cmd = { "ObsidianQuickSwitch", "ObsidianSearch", "ObsidianNew", "ObsidianToday", "ObsidianWorkspace" },
+	cmd = { "Obsidian" },
 	keys = {
-		{ "<leader>Of", "<cmd>ObsidianQuickSwitch<cr>", desc = "Obsidian: find note" },
-		{ "<leader>Os", "<cmd>ObsidianSearch<cr>", desc = "Obsidian: grep vault" },
-		{ "<leader>On", "<cmd>ObsidianNew<cr>", desc = "Obsidian: new note" },
-		{ "<leader>Ot", "<cmd>ObsidianToday<cr>", desc = "Obsidian: today's daily note" },
-		{ "<leader>Oy", "<cmd>ObsidianYesterday<cr>", desc = "Obsidian: yesterday's daily note" },
-		{ "<leader>Ob", "<cmd>ObsidianBacklinks<cr>", desc = "Obsidian: backlinks" },
-		{ "<leader>Ol", "<cmd>ObsidianLinks<cr>", desc = "Obsidian: links in note" },
-		{ "<leader>Og", "<cmd>ObsidianTags<cr>", desc = "Obsidian: tags" },
-		{ "<leader>Ow", "<cmd>ObsidianWorkspace<cr>", desc = "Obsidian: switch vault" },
-		{ "<leader>Oo", "<cmd>ObsidianOpen<cr>", desc = "Obsidian: open in app" },
-		{ "<leader>Or", "<cmd>ObsidianRename<cr>", desc = "Obsidian: rename note" },
-		{ "<leader>Op", "<cmd>ObsidianPasteImg<cr>", desc = "Obsidian: paste image" },
-		{ "<leader>Ol", ":ObsidianLink<cr>", mode = "v", desc = "Obsidian: link selection" },
-		{ "<leader>On", ":ObsidianLinkNew<cr>", mode = "v", desc = "Obsidian: link selection to new note" },
-		{ "<leader>Oe", ":ObsidianExtractNote<cr>", mode = "v", desc = "Obsidian: extract to new note" },
+		{ "<leader>Of", "<cmd>Obsidian quick_switch<cr>", desc = "Obsidian: find note" },
+		{ "<leader>Os", "<cmd>Obsidian search<cr>", desc = "Obsidian: grep vault" },
+		{ "<leader>On", "<cmd>Obsidian new<cr>", desc = "Obsidian: new note" },
+		{ "<leader>Ot", "<cmd>Obsidian today<cr>", desc = "Obsidian: today's daily note" },
+		{ "<leader>Oy", "<cmd>Obsidian yesterday<cr>", desc = "Obsidian: yesterday's daily note" },
+		{ "<leader>Ob", "<cmd>Obsidian backlinks<cr>", desc = "Obsidian: backlinks" },
+		{ "<leader>Ol", "<cmd>Obsidian links<cr>", desc = "Obsidian: links in note" },
+		{ "<leader>Og", "<cmd>Obsidian tags<cr>", desc = "Obsidian: tags" },
+		{ "<leader>Ow", "<cmd>Obsidian workspace<cr>", desc = "Obsidian: switch vault" },
+		{ "<leader>Oo", "<cmd>Obsidian open<cr>", desc = "Obsidian: open in app" },
+		{ "<leader>Or", "<cmd>Obsidian rename<cr>", desc = "Obsidian: rename note" },
+		{ "<leader>Op", "<cmd>Obsidian paste_img<cr>", desc = "Obsidian: paste image" },
+		{
+			"<leader>Om",
+			function()
+				require("obsidian.actions").move_note()
+			end,
+			desc = "Obsidian: move note to folder",
+		},
+		{ "<leader>Ol", ":Obsidian link<cr>", mode = "v", desc = "Obsidian: link selection" },
+		{ "<leader>On", ":Obsidian link_new<cr>", mode = "v", desc = "Obsidian: link selection to new note" },
+		{ "<leader>Oe", ":Obsidian extract_note<cr>", mode = "v", desc = "Obsidian: extract to new note" },
 	},
 	opts = {
+		legacy_commands = false,
 		workspaces = vaults,
 		-- show raw markdown: no concealed links/checkbox rendering
-		ui = { enable = false },
+		ui = { enabled = false },
 		-- notes are named by title like in the Obsidian app, not zettel ids
 		note_id_func = function(title)
 			return title or tostring(os.time())
 		end,
 		new_notes_location = "notes_subdir",
 		-- don't rewrite existing notes with YAML frontmatter on save
-		disable_frontmatter = true,
-		completion = {
-			nvim_cmp = true,
-			min_chars = 2,
-		},
+		frontmatter = { enabled = false },
+		completion = { min_chars = 2 },
 		picker = { name = "telescope.nvim" },
-		attachments = { img_folder = "_attachments" },
-		-- <CR>/gf on a URL opens it in the default browser
-		follow_url_func = function(url)
-			vim.ui.open(url)
-		end,
-		-- <CR>/gf on a [[link]] follows it; <leader>ch toggles a checkbox
-		mappings = {
-			["gf"] = {
-				action = function()
-					return require("obsidian").util.gf_passthrough()
-				end,
-				opts = { noremap = false, expr = true, buffer = true },
-			},
-			["<leader>ch"] = {
-				action = function()
-					return require("obsidian").util.toggle_checkbox()
-				end,
-				opts = { buffer = true },
-			},
-			["<cr>"] = {
-				action = function()
-					return require("obsidian").util.smart_action()
-				end,
-				opts = { buffer = true, expr = true },
-			},
+		attachments = { folder = "_attachments" },
+		callbacks = {
+			enter_note = function()
+				vim.keymap.set("n", "<leader>ch", "<cmd>Obsidian toggle_checkbox<cr>", {
+					buffer = true,
+					desc = "Obsidian: toggle checkbox",
+				})
+			end,
 		},
 	},
 }

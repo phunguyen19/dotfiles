@@ -51,7 +51,7 @@ This repository contains my personal configuration files for NeoVim, organized w
 - Surround.vim for manipulating text surroundings
 - ToggleTerm for integrated terminal experience
 - Markdown preview for documentation writing
-- Obsidian vault notes via obsidian.nvim (`<leader>O`)
+- Obsidian vault notes via obsidian-nvim/obsidian.nvim (`<leader>O`)
 - Things 3 integration: browse, complete, schedule and edit to-dos, capture TODOs from code ([docs](lua/rpn/things/README.md))
 
 ## Installation
@@ -414,6 +414,7 @@ Enabled only when `obsidian_vaults` is set in `lua/rpn/local.lua` (see `lua/rpn/
 | `n` | `<leader>Oo` | Obsidian: open in app |
 | `n` | `<leader>Or` | Obsidian: rename note |
 | `n` | `<leader>Op` | Obsidian: paste image |
+| `n` | `<leader>Om` | Obsidian: move note to folder |
 | `v` | `<leader>Ol` | Obsidian: link selection |
 | `v` | `<leader>On` | Obsidian: link selection to new note |
 | `v` | `<leader>Oe` | Obsidian: extract to new note |
@@ -422,9 +423,12 @@ In a vault note (buffer-local):
 
 | Mode | Keymap | Description |
 |------|--------|-------------|
-| `n` | `<CR>` | Smart action: follow `[[link]]`, open URL in browser, toggle checkbox |
-| `n` | `gf` | Follow `[[link]]` / open URL (falls back to normal `gf`) |
+| `n` | `<CR>` | Smart action: follow link, show notes for tag, toggle checkbox, fold heading |
+| `n` | `gf` | Follow `[[link]]` under cursor |
+| `n` | `]o` / `[o` | Next / previous link |
 | `n` | `<leader>ch` | Toggle checkbox |
+| `n` | `gd` / `gR` | Go to linked note / references to note (obsidian-ls via Telescope) |
+| `n` | `<leader>rn` | Rename note, heading or tag under cursor and update links |
 
 ### Built-in Neovim Keymaps
 
