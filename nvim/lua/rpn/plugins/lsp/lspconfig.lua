@@ -3,7 +3,23 @@ return {
   event = { "BufReadPre", "BufNewFile" },
   dependencies = {
     "hrsh7th/cmp-nvim-lsp",
-    { "antosha417/nvim-lsp-file-operations", config = true },
+    {
+      "antosha417/nvim-lsp-file-operations",
+      config = function()
+        require("lsp-file-operations").setup()
+        -- upstream subscribes to file-explorer events on every explorer FileType, so each
+        -- NvimTree open adds another handler and a rename gets sent to LSP servers N times
+        for _, au in ipairs(vim.api.nvim_get_autocmds({ group = "LSPFileOps.Integrations" })) do
+          vim.api.nvim_del_autocmd(au.id)
+          vim.api.nvim_create_autocmd(au.event, {
+            group = au.group,
+            pattern = au.pattern,
+            once = true,
+            callback = au.callback,
+          })
+        end
+      end,
+    },
     { "folke/neodev.nvim",                   opts = {} },
   },
   config = function()
