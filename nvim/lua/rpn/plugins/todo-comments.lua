@@ -23,6 +23,7 @@ return {
         NEXT = { icon = "󰒭 ", color = "hint" },
         DOING = { icon = "󰔟 ", color = "warning" },
         FOLLOW = { icon = "󰁔 ", color = "test" },
+        QUESTION = { icon = " ", color = "info" },
       },
     })
 
