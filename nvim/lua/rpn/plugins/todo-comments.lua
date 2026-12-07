@@ -22,6 +22,7 @@ return {
       keywords = {
         NEXT = { icon = "󰒭 ", color = "hint" },
         DOING = { icon = "󰔟 ", color = "warning" },
+        FOLLOW = { icon = "󰁔 ", color = "test" },
       },
     })
 

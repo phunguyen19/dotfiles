@@ -16,10 +16,10 @@ Live config is symlinked into this repo, so editing a file here changes the mach
 
 The repo is public and holds only what every machine shares. Anything that differs per machine, and every secret, goes in a gitignored local file:
 
-| File                        | Template                          | Holds                                                         |
-| --------------------------- | --------------------------------- | ------------------------------------------------------------- |
-| `zsh/local.zsh`             | `zsh/local.example.zsh`           | languages (nvm, bun, ...), tools, Docker, work env, tokens    |
-| `nvim/lua/rpn/local.lua`    | `nvim/lua/rpn/local.example.lua`  | Obsidian vaults                                               |
+| File                     | Template                         | Holds                                                      |
+| ------------------------ | -------------------------------- | ---------------------------------------------------------- |
+| `zsh/local.zsh`          | `zsh/local.example.zsh`          | languages (nvm, bun, ...), tools, Docker, work env, tokens |
+| `nvim/lua/rpn/local.lua` | `nvim/lua/rpn/local.example.lua` | Obsidian vaults                                            |
 
 Installers (nvm, bun, Docker Desktop, opencode, ...) append to `~/.zshrc`, which is a symlink to the shared file. After installing a tool, move its lines from `zsh/.zshrc` into `zsh/local.zsh` before committing; `git diff zsh/.zshrc` shows them.
 
@@ -69,7 +69,7 @@ These steps are written so you can hand them to Claude Code: "set up this machin
 
 5. Verify (see [Verify](#verify)).
 
-## Migrate a machine that used the old mysetup-* repos
+## Migrate a machine that used the old mysetup-\* repos
 
 Before this repo, config lived in `mysetup-{neovim,zsh,tmux,p10k,alacritty}` (now archived on GitHub; older clones may point at `rpn3319/mysetup-*`). To migrate a machine:
 
