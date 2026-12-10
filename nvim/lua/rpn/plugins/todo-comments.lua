@@ -19,11 +19,12 @@ return {
     -- custom keywords are merged with the defaults (TODO, FIX, HACK, ...),
     -- so :TodoTelescope / <leader>ft picks them up too
     todo_comments.setup({
+      -- TODO: example text
+      -- DOING: example text
+      -- FOLLOW: example text
       keywords = {
-        NEXT = { icon = "󰒭 ", color = "hint" },
         DOING = { icon = "󰔟 ", color = "warning" },
-        FOLLOW = { icon = "󰁔 ", color = "test" },
-        QUESTION = { icon = " ", color = "info" },
+        FOLLOW = { icon = "󰁔 ", color = "hint" },
       },
     })
 
