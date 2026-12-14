@@ -50,6 +50,7 @@ return {
 				"shellcheck", -- bash linter (used by bashls)
 				"ruff", -- python linter + formatter
 				"js-debug-adapter", -- DAP adapter for node (pwa-node)
+				"codelldb", -- DAP adapter for rust
 			},
 		})
 	end,
