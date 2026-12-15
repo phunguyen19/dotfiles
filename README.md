@@ -1,16 +1,19 @@
 # dotfiles
 
-zsh, powerlevel10k, tmux, neovim and alacritty config for macOS.
+zsh, powerlevel10k, tmux, neovim, alacritty and herdr config for macOS.
 
 Live config is symlinked into this repo, so editing a file here changes the machine immediately. Commit and push to share it; `git pull` on other machines to receive it.
 
-| Repo path         | Linked to             |
-| ----------------- | --------------------- |
-| `zsh/.zshrc`      | `~/.zshrc`            |
-| `p10k/.p10k.zsh`  | `~/.p10k.zsh`         |
-| `tmux/.tmux.conf` | `~/.tmux.conf`        |
-| `nvim/`           | `~/.config/nvim`      |
-| `alacritty/`      | `~/.config/alacritty` |
+| Repo path           | Linked to                     |
+| ------------------- | ----------------------------- |
+| `zsh/.zshrc`        | `~/.zshrc`                    |
+| `p10k/.p10k.zsh`    | `~/.p10k.zsh`                 |
+| `tmux/.tmux.conf`   | `~/.tmux.conf`                |
+| `nvim/`             | `~/.config/nvim`              |
+| `alacritty/`        | `~/.config/alacritty`         |
+| `herdr/config.toml` | `~/.config/herdr/config.toml` |
+
+Only herdr's `config.toml` is linked, not the whole `~/.config/herdr` directory: herdr keeps its sockets, logs and session state there.
 
 ## Shared vs machine-specific
 
@@ -32,7 +35,7 @@ These steps are written so you can hand them to Claude Code: "set up this machin
 1. Prerequisites (Homebrew):
 
    ```sh
-   brew install git gh neovim tmux ripgrep fd lazygit tree-sitter-cli
+   brew install git gh neovim tmux ripgrep fd lazygit tree-sitter-cli herdr
    brew install --cask alacritty font-meslo-lg-nerd-font
    PROFILE=/dev/null bash -c 'curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash'
    . ~/.nvm/nvm.sh && nvm install 22 && nvm alias default 22
@@ -49,8 +52,8 @@ These steps are written so you can hand them to Claude Code: "set up this machin
 2. Clone and link:
 
    ```sh
-   git clone git@github.com:phunguyen19/dotfiles.git ~/workspaces/personal/dotfiles
-   ~/workspaces/personal/dotfiles/install.sh
+   git clone git@github.com:phunguyen19/dotfiles.git ~/dev/personal/dotfiles
+   ~/dev/personal/dotfiles/install.sh
    ```
 
    `install.sh` moves anything already at a target to `~/.dotfiles-backup/<timestamp>/`, then symlinks. Re-running is a no-op.
@@ -58,14 +61,14 @@ These steps are written so you can hand them to Claude Code: "set up this machin
 3. Create the local files from their templates and fill in what this machine needs:
 
    ```sh
-   cd ~/workspaces/personal/dotfiles
+   cd ~/dev/personal/dotfiles
    cp zsh/local.example.zsh zsh/local.zsh
    cp nvim/lua/rpn/local.example.lua nvim/lua/rpn/local.lua
    ```
 
    If the backup holds an old `~/.zshrc`, move its machine-specific lines (language managers, tool PATHs, Docker, work aliases, tokens) into `zsh/local.zsh`. Do not copy them into the shared `zsh/.zshrc`.
 
-4. Install tmux plugins: start tmux, press `prefix + I`. Open `nvim` once to let lazy.nvim and Mason install.
+4. Install tmux plugins: start tmux, press `prefix + I`. Open `nvim` once to let lazy.nvim and Mason install. If a herdr server was already running, apply the linked config with `herdr server reload-config`.
 
 5. Verify (see [Verify](#verify)).
 
@@ -107,11 +110,12 @@ Before this repo, config lived in `mysetup-{neovim,zsh,tmux,p10k,alacritty}` (no
 ## Verify
 
 ```sh
-ls -la ~/.zshrc ~/.p10k.zsh ~/.tmux.conf ~/.config/nvim ~/.config/alacritty   # all symlinks into this repo
+ls -la ~/.zshrc ~/.p10k.zsh ~/.tmux.conf ~/.config/nvim ~/.config/alacritty ~/.config/herdr/config.toml   # all symlinks into this repo
 zsh -n ~/.zshrc && zsh -i -c exit                                            # no errors
 tmux source-file ~/.tmux.conf
+herdr config check
 nvim --headless +qa
-git -C ~/workspaces/personal/dotfiles status --short                         # local files must not appear
+git -C ~/dev/personal/dotfiles status --short                         # local files must not appear
 test/install.test.sh
 ```
 

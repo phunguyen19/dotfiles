@@ -1,0 +1,11 @@
+onboarding = false
+
+[ui]
+status_indicators = "symbols"
+
+[ui.toast]
+delivery = "system"
+
+[keys]
+move_tab_previous = "prefix+shift+left"
+move_tab_next = "prefix+shift+right"

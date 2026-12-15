@@ -11,6 +11,7 @@ links=(
   "tmux/.tmux.conf:.tmux.conf"
   "nvim:.config/nvim"
   "alacritty:.config/alacritty"
+  "herdr/config.toml:.config/herdr/config.toml"
 )
 
 for entry in "${links[@]}"; do

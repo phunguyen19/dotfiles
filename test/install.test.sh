@@ -14,7 +14,8 @@ echo old > "$home/.config/nvim/init.lua"
 HOME="$home" "$repo/install.sh" >/dev/null
 
 for pair in zsh/.zshrc:.zshrc p10k/.p10k.zsh:.p10k.zsh tmux/.tmux.conf:.tmux.conf \
-            nvim:.config/nvim alacritty:.config/alacritty; do
+            nvim:.config/nvim alacritty:.config/alacritty \
+            herdr/config.toml:.config/herdr/config.toml; do
   dst="$home/${pair##*:}"
   [[ -L "$dst" ]] || fail "$dst is not a symlink"
   [[ "$(readlink "$dst")" == "$repo/${pair%%:*}" ]] || fail "$dst points to $(readlink "$dst")"
