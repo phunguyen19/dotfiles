@@ -1,6 +1,7 @@
 return {
 	"nvim-telescope/telescope.nvim",
-	branch = "0.1.x",
+	-- Newer than v0.2.2, which still runs previewed file names through the shell
+	commit = "1e1bab730218eaf97fce743be3f56e51075928ac",
 	dependencies = {
 		"nvim-lua/plenary.nvim",
 		{ "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
