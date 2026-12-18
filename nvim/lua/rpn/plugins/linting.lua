@@ -21,7 +21,8 @@ return {
 				if biome_util.is_biome_project(0) then
 					return
 				end
-				lint.try_lint()
+				-- Not every JS/TS project has eslint installed; <leader>ll still reports it
+				lint.try_lint(nil, { ignore_errors = true })
 			end,
 		})
 
