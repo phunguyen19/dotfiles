@@ -473,6 +473,21 @@ In a vault note (buffer-local):
 | `v` | `c` | Change selection |
 | `n` | `.` | Repeat last change |
 
+#### Folding
+
+Folds come from treesitter, so a filetype needs an installed parser. Files open unfolded.
+
+| Mode | Keymap | Description |
+|------|--------|-------------|
+| `n` | `za` | Toggle fold under cursor |
+| `n` | `zA` | Toggle fold under cursor, including nested folds |
+| `n` | `zc` | Close fold |
+| `n` | `zo` | Open fold |
+| `n` | `zM` | Close all folds |
+| `n` | `zR` | Open all folds |
+| `n` | `zj` | Jump to next fold |
+| `n` | `zk` | Jump to previous fold |
+
 #### Visual Mode
 
 | Mode | Keymap | Description |

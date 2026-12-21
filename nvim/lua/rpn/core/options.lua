@@ -47,5 +47,11 @@ opt.clipboard:append("unnamedplus") -- use system clipboard as default register
 opt.splitright = true -- split vertical window to the right
 opt.splitbelow = true -- split horizontal window to the bottom
 
+-- folding (native treesitter; filetypes without a parser get no folds)
+opt.foldmethod = "expr"
+opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+opt.foldlevelstart = 99 -- open files fully unfolded
+opt.foldtext = "" -- closed fold shows its first line with syntax colors
+
 -- turn off swapfile
 opt.swapfile = false
