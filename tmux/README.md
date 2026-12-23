@@ -4,19 +4,21 @@ This setup includes a custom `.tmux.conf` configuration for improving your tmux 
 
 ## 📦 Usage
 
-> You do not need to clone this repository. Just copy files directly to your home directory
-
-1. Copy the files to your home directory:
+1. Install TPM and link the config (this also links the other configs in this repo, see the [main README](../README.md)):
 
 ```sh
-curl -o ~/.tmux.conf https://raw.githubusercontent.com/phunguyen19/mysetup-tmux/main/.tmux.conf
+git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+git clone git@github.com:phunguyen19/dotfiles.git ~/dev/personal/dotfiles
+~/dev/personal/dotfiles/install.sh
 ```
 
-2. Reload your tmux configuration:
+2. Start tmux. If it was already running, reload the config:
 
+```sh
+tmux source-file ~/.tmux.conf
 ```
-tmux source ~/.tmux.conf
-```
+
+3. Press `prefix + I` to install the plugins.
 
 ## ✨ Features
 
@@ -55,19 +57,20 @@ This tmux setup is optimized for productivity, efficient pane management, and sm
   - Press `m` to maximize/minimize the current pane
 
 - 🔁 **Reload config** instantly:
-  - Press `r` to source `.tmux.conf` without restarting tmux
+  - Press `R` to source `.tmux.conf` without restarting tmux (from tmux-sensible)
 
 - 🔍 **Session and window picker** (built-in `choose-tree`):
   - `s`: session picker
   - `w`: window picker
+  - Inside the picker: `x` deletes the highlighted item, `t` then `X` deletes all tagged items, `q` closes it
+
+- 🔢 **Move window**:
+  - Press `.` and enter an index to move the current window there; the others shift
 
 ### 📦 Plugins (via TPM)
 
 - 🔄 **[tmux-resurrect](https://github.com/tmux-plugins/tmux-resurrect)** – Save & restore tmux sessions
-- 🧠 **[tmux-continuum](https://github.com/tmux-plugins/tmux-continuum)** – Auto-save sessions periodically
+- 🧠 **[tmux-continuum](https://github.com/tmux-plugins/tmux-continuum)** – Auto-save sessions every 15 minutes and restore them when tmux starts
 - 🚀 **[vim-tmux-navigator](https://github.com/christoomey/vim-tmux-navigator)** – Seamless navigation between tmux and Neovim panes
-- 🌃 **[tmux-tokyo-night](https://github.com/fabioluciano/tmux-tokyo-night)** – Clean, dark theme
-
----
-
-Run `prefix + I` to install plugins via TPM after setup.
+- 🧰 **[tmux-sensible](https://github.com/tmux-plugins/tmux-sensible)** – Sensible defaults
+- 🌃 **[catppuccin](https://github.com/catppuccin/tmux)** – Mocha theme, pinned to v2.3.0
