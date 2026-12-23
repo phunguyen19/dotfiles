@@ -27,8 +27,8 @@ return {
 
     -- Default <C-j>/<C-k> shadow vim-tmux-navigator pane switching
     keymaps = {
-      down_and_jump = "<C-n>",
-      up_and_jump = "<C-p>",
+      down_and_jump = "<M-j>",
+      up_and_jump = "<M-k>",
     },
   },
 }

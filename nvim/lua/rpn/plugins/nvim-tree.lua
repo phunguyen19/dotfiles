@@ -14,7 +14,7 @@ return {
 				local api = require("nvim-tree.api")
 				api.map.on_attach.default(bufnr)
 				vim.keymap.del("n", "<C-k>", { buffer = bufnr })
-				vim.keymap.set("n", "i", api.node.show_info_popup, {
+				vim.keymap.set("n", "<M-k>", api.node.show_info_popup, {
 					buffer = bufnr,
 					noremap = true,
 					silent = true,
@@ -46,7 +46,7 @@ return {
 				width = 35,
 				number = true,
 				relativenumber = true,
-				adaptive_size = false, -- keep manual resizes (<M-h>/<M-l>)
+				adaptive_size = true,
 			},
 			-- change folder arrow icons
 			renderer = {
@@ -67,7 +67,6 @@ return {
 			-- window splits
 			actions = {
 				open_file = {
-					resize_window = false, -- don't reset width when opening a file
 					window_picker = {
 						enable = false,
 					},
