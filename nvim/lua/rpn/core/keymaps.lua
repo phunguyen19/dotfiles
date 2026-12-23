@@ -26,6 +26,34 @@ keymap.set("n", "<leader>sh", "<C-w>s", { desc = "Split window horizontally" }) 
 keymap.set("n", "<leader>se", "<C-w>=", { desc = "Make splits equal size" }) -- make split windows equal width & height
 keymap.set("n", "<leader>sx", "<cmd>close<CR>", { desc = "Close current split" }) -- close current split window
 
+-- expand the focused window by pushing one edge into its neighbor; no-op when
+-- there is no neighbor on that side. To shrink a window, expand its neighbor.
+-- (Option + h/j/k/l; terminal must send Option as Meta)
+local function expand_window(direction, amount)
+	return function()
+		local current = vim.fn.winnr()
+		local neighbor = vim.fn.winnr(direction)
+		if neighbor == current then
+			return
+		end
+		-- These move a window's right/bottom edge, so the left/top edge of the
+		-- current window is moved through its left/top neighbor.
+		if direction == "h" then
+			vim.fn.win_move_separator(neighbor, -amount)
+		elseif direction == "l" then
+			vim.fn.win_move_separator(current, amount)
+		elseif direction == "k" then
+			vim.fn.win_move_statusline(neighbor, -amount)
+		else
+			vim.fn.win_move_statusline(current, amount)
+		end
+	end
+end
+keymap.set("n", "<M-h>", expand_window("h", 5), { desc = "Expand window left" })
+keymap.set("n", "<M-l>", expand_window("l", 5), { desc = "Expand window right" })
+keymap.set("n", "<M-j>", expand_window("j", 2), { desc = "Expand window down" })
+keymap.set("n", "<M-k>", expand_window("k", 2), { desc = "Expand window up" })
+
 keymap.set("n", "<leader>to", "<cmd>tabnew<CR>", { desc = "Open new tab" }) -- open new tab
 keymap.set("n", "<leader>tx", "<cmd>tabclose<CR>", { desc = "Close current tab" }) -- close current tab
 keymap.set("n", "<leader>tn", "<cmd>tabn<CR>", { desc = "Go to next tab" }) --  go to next tab

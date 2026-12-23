@@ -86,6 +86,12 @@ Machine-specific settings (Obsidian vaults) go in the gitignored `lua/rpn/local.
 | `n` | `<C-j>` | Navigate to bottom split (vim-tmux-navigator) |
 | `n` | `<C-k>` | Navigate to top split (vim-tmux-navigator) |
 | `n` | `<C-l>` | Navigate to right split (vim-tmux-navigator) |
+| `n` | `<M-h>` | Expand window left (no-op without a left neighbor) |
+| `n` | `<M-l>` | Expand window right (no-op without a right neighbor) |
+| `n` | `<M-j>` | Expand window down (no-op without a neighbor below) |
+| `n` | `<M-k>` | Expand window up (no-op without a neighbor above) |
+
+_`<M-…>` is Option on macOS; the terminal must send Option as Meta/Alt. To shrink a window, expand its neighbor._
 
 ### Tab Management
 
@@ -117,7 +123,7 @@ Machine-specific settings (Obsidian vaults) go in the gitignored `lua/rpn/local.
 | `n` | `<leader>ef` | Toggle file explorer on current file |
 | `n` | `<leader>ec` | Collapse file explorer |
 | `n` | `<leader>er` | Refresh file explorer |
-| `n` | `<M-k>` | Show node info (in tree; replaces default `<C-k>`) |
+| `n` | `i` | Show node info (in tree; replaces default `<C-k>`) |
 
 ### Telescope (Fuzzy Finding)
 
@@ -355,6 +361,8 @@ _Uses default keymaps from nvim-surround_
 | Mode | Keymap | Description |
 |------|--------|-------------|
 | `n` | `<leader>oo` | Toggle outline |
+| `n` | `<C-n>` | Move down and jump to symbol (in outline; replaces default `<C-j>`) |
+| `n` | `<C-p>` | Move up and jump to symbol (in outline; replaces default `<C-k>`) |
 
 ### Formatting & Linting
 
