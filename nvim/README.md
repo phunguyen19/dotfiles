@@ -589,7 +589,6 @@ To customize this setup:
 - A language that parses but shows no colors is missing its highlight queries. Fix with `:TSUninstall <lang>` then `:TSInstall <lang>`; a plain `:TSInstall` skips it.
 - Format on save uses conform.nvim formatters only (`lsp_fallback = false` is intentional). ESLint fixes on save run separately from the LSP autocmd.
 - Things 3: never touch the Things SQLite database, not even read-only. Write through the `things:///` URL scheme, read through JXA with bulk property fetches. See [lua/rpn/things/README.md](lua/rpn/things/README.md).
-- `lua/rpn/telescope/tmux.lua` vendors the telescope-tmux pickers so the current session is listed. `~/.tmux.conf` calls `:Telescope tmux sessions|windows`, so keep those names.
 ## Troubleshooting
 
 - Run `:checkhealth` to diagnose issues

@@ -8,7 +8,6 @@ return {
 		"nvim-tree/nvim-web-devicons",
 		"folke/todo-comments.nvim",
 		"nvim-telescope/telescope-live-grep-args.nvim",
-		"camgraff/telescope-tmux.nvim",
 	},
 	config = function()
 		local telescope = require("telescope")
@@ -47,12 +46,6 @@ return {
 		-- Loading extensions
 		telescope.load_extension("fzf")
 		telescope.load_extension("live_grep_args")
-		telescope.load_extension("tmux")
-
-		-- Upstream telescope-tmux hides the current session/window; list them instead
-		local tmux = require("rpn.telescope.tmux")
-		telescope.extensions.tmux.sessions = tmux.sessions
-		telescope.extensions.tmux.windows = tmux.windows
 
 		-- set keymaps
 		local keymap = vim.keymap -- for conciseness

@@ -1,6 +1,6 @@
 # 🌀 My Tmux Setup
 
-This setup includes a custom `.tmux.conf` configuration and a helper script `.tmux-switch.sh` for improving your tmux workflow.
+This setup includes a custom `.tmux.conf` configuration for improving your tmux workflow.
 
 ## 📦 Usage
 
@@ -57,10 +57,9 @@ This tmux setup is optimized for productivity, efficient pane management, and sm
 - 🔁 **Reload config** instantly:
   - Press `r` to source `.tmux.conf` without restarting tmux
 
-- 🔍 **Session and window picker** (via popup):
+- 🔍 **Session and window picker** (built-in `choose-tree`):
   - `s`: session picker
-  - `w`: window picker  
-  _(uses your custom `.tmux-switch.sh` + Telescope-tmux)_
+  - `w`: window picker
 
 ### 📦 Plugins (via TPM)
 
