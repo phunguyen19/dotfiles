@@ -60,7 +60,8 @@ end
 
 M.yank_path = function(path, label)
 	vim.fn.setreg("+", path)
-	print("Yanked " .. label .. " path: " .. path)
+	-- Omit the path: a message wider than the screen triggers the "Press ENTER" prompt
+	print("Yanked " .. label .. " path")
 end
 
 M.yank_visual_with_path = function(path, label)
