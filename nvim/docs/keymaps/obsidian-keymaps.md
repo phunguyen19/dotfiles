@@ -15,7 +15,7 @@ loads when you open a `.md` file inside a vault, on any `<leader>O` keymap, or o
 | `<leader>Os` | Grep the vault (Telescope live grep) |
 | `<leader>On` | New note |
 | `<leader>Or` | Rename note (updates backlinks) |
-| `<leader>Om` | Move note to another folder (keeps the filename, does not rewrite links) |
+| `<leader>Om` | Move note to another folder (keeps the filename, does not rewrite links). Lists folders with `fd`, so hidden and gitignored ones are left out |
 | `<leader>Ot` | Today's daily note |
 | `<leader>Oy` | Previous workday's daily note |
 | `<leader>Ob` | Backlinks to current note |

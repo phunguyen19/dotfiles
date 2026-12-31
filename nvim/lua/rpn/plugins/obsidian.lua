@@ -36,7 +36,7 @@ return {
 		{
 			"<leader>Om",
 			function()
-				require("obsidian.actions").move_note()
+				require("rpn.utils.obsidian-move").move_note()
 			end,
 			desc = "Obsidian: move note to folder",
 		},
